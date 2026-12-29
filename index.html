@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under the Same Sky • Just For You 💙</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Romantic Serif) & Plus Jakarta Sans (Clean Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#05070c',
+                        midnightBlue: '#070e1d',
+                        deepNavy: '#0c1830',
+                        skyGlow: '#7dd3fc',
+                        iceBlue: '#bae6fd',
+                        periwinkle: '#818cf8',
+                        crimsonHeart: '#ef4444',
+                        auroraPurple: '#a855f7',
+                        onlineEmerald: '#10b981',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 4s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 22px rgba(56, 189, 248, 0.25), 0 0 45px rgba(129, 140, 248, 0.12)' },
+                            '100%': { boxShadow: '0 0 38px rgba(125, 211, 252, 0.45), 0 0 70px rgba(96, 165, 250, 0.25)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom dreamy blue theme + "Our Aurora" toggle */
+        :root {
+            --bg-primary: #060a14;
+            --bg-secondary: #0c1933;
+            --orb-1: rgba(56, 189, 248, 0.20);
+            --orb-2: rgba(99, 102, 241, 0.16);
+            --orb-3: rgba(168, 85, 247, 0.06);
+            --orb-4: rgba(16, 185, 129, 0.05);
+        }
+
+        body.mood-aurora {
+            --bg-primary: #05060b;
+            --bg-secondary: #0d152a;
+            --orb-1: rgba(56, 189, 248, 0.22);
+            --orb-2: rgba(168, 85, 247, 0.20);
+            --orb-3: rgba(239, 68, 68, 0.14);
+            --orb-4: rgba(16, 185, 129, 0.14);
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 0%, var(--bg-secondary) 0%, var(--bg-primary) 72%);
+            background-color: var(--bg-primary);
+            color: #f0f7ff;
+            overflow-x: hidden;
+            transition: background 1.2s ease;
+        }
+
+        /* Ambient Glowing Orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+            transition: all 1.2s ease;
+        }
+
+        /* Obsidian Glassmorphism Card */
+        .glass-card {
+            background: rgba(5, 8, 16, 0.62);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(125, 211, 252, 0.18);
+            box-shadow: 0 25px 55px -12px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Wax Seal Button (Deep Sapphire Blue) */
+        .wax-seal {
+            background: radial-gradient(circle at 35% 35%, #38bdf8 0%, #1d4ed8 65%, #1e1b4b 100%);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), inset 0 2px 6px rgba(186, 230, 253, 0.55), inset 0 -4px 10px rgba(0, 0, 0, 0.55);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .wax-seal:hover {
+            transform: scale(1.08);
+            box-shadow: 0 16px 35px rgba(56, 189, 248, 0.4), inset 0 2px 10px rgba(186, 230, 253, 0.7);
+        }
+
+        /* Letter Unfold Animation */
+        .letter-container {
+            perspective: 1200px;
+        }
+        .letter-paper {
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-20px) scale(0.96);
+            overflow: hidden;
+            transition: max-height 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease 0.2s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+        }
+        .letter-opened .letter-paper {
+            max-height: 1400px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .letter-opened .seal-wrapper {
+            opacity: 0;
+            transform: scale(0.5) translateY(-20px);
+            pointer-events: none;
+            height: 0;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        /* Reason Fade Transition */
+        .reason-text {
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .reason-hidden {
+            opacity: 0;
+            transform: translateY(10px) scale(0.98);
+        }
+
+        /* Floating Mini Heart Burst */
+        @keyframes burstUp {
+            0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.3); }
+        }
+        .heart-burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: burstUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Same Sky Pulse Line */
+        @keyframes pulseLine {
+            0%, 100% { opacity: 0.35; transform: scaleX(0.95); }
+            50% { opacity: 1; transform: scaleX(1.02); }
+        }
+        .sky-pulse-line {
+            animation: pulseLine 3s ease-in-out infinite;
+        }
+
+        /* Glossy Printed Photo Cards (Hamster Gallery) */
+        .printed-photo {
+            background: linear-gradient(145deg, #fffdf9 0%, #f4efe6 100%);
+            padding: 12px 12px 20px 12px;
+            border-radius: 6px;
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.58), 0 0 25px rgba(56, 189, 248, 0.14);
+            opacity: 0;
+            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease, box-shadow 0.4s ease;
+            will-change: transform, opacity;
+        }
+        .printed-photo img {
+            border-radius: 3px;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+        }
+        .printed-photo.corner-tl { transform: translate(-70px, -60px) rotate(-14deg) scale(0.88); }
+        .printed-photo.corner-tr { transform: translate(70px, -60px) rotate(14deg) scale(0.88); }
+        .printed-photo.corner-bl { transform: translate(-70px, 60px) rotate(-10deg) scale(0.88); }
+        .printed-photo.corner-br { transform: translate(70px, 60px) rotate(12deg) scale(0.88); }
+
+        .printed-photo.in-view.corner-tl { opacity: 1; transform: translate(0, 0) rotate(-3deg) scale(1); }
+        .printed-photo.in-view.corner-tr { opacity: 1; transform: translate(0, 0) rotate(2.5deg) scale(1); }
+        .printed-photo.in-view.corner-bl { opacity: 1; transform: translate(0, 0) rotate(2deg) scale(1); }
+        .printed-photo.in-view.corner-br { opacity: 1; transform: translate(0, 0) rotate(-2.5deg) scale(1); }
+
+        .printed-photo.in-view:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.04);
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), 0 0 38px rgba(125, 211, 252, 0.32);
+            z-index: 20;
+        }
+
+        /* Favorite Showcase Scroll Reveal */
+        .fav-reveal {
+            opacity: 0;
+            transform: translateY(34px) scale(0.97);
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fav-reveal.in-view {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Ambient Canvas Layer */
+        #ambient-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #060a14; }
+        ::-webkit-scrollbar-thumb { background: rgba(125, 211, 252, 0.3); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(125, 211, 252, 0.55); }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-skyGlow/30 selection:text-iceBlue">
+
+    <!-- Ambient Glowing Canvas (Blue & White Starlight Particles) -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- Soft Background Glow Orbs -->
+    <div id="orb-1" class="ambient-orb w-96 h-96 top-[-10%] left-[-8%]" style="background: var(--orb-1);"></div>
+    <div id="orb-2" class="ambient-orb w-[34rem] h-[34rem] bottom-[-10%] right-[-10%]" style="background: var(--orb-2);"></div>
+    <div id="orb-3" class="ambient-orb w-80 h-80 top-[42%] left-[-12%]" style="background: var(--orb-3);"></div>
+    <div id="orb-4" class="ambient-orb w-80 h-80 top-[25%] right-[-10%]" style="background: var(--orb-4);"></div>
+
+    <!-- Floating Top Bar: Online Status & Mood Toggle -->
+    <div class="fixed top-4 left-4 right-4 z-50 flex items-center justify-between pointer-events-none">
+        <!-- Subtle Online Status Pill (Nods to his emerald green + long distance) -->
+        <div class="glass-card px-3.5 py-2 rounded-full text-[11px] font-medium tracking-wider text-iceBlue/90 flex items-center gap-2 pointer-events-auto">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-onlineEmerald opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-onlineEmerald"></span>
+            </span>
+            <span class="hidden sm:inline">Connected • Miles Apart, Close at Heart</span>
+            <span class="sm:hidden">Connected</span>
+        </div>
+
+        <!-- Mood Toggle: Midnight Blue vs. Our Aurora -->
+        <div class="flex items-center gap-2 pointer-events-auto">
+            <button id="music-toggle" title="Play Background Music" class="glass-card px-3.5 py-2 rounded-full text-xs font-medium tracking-wider text-iceBlue/90 hover:text-white hover:border-skyGlow/50 transition-all flex items-center gap-2 cursor-pointer">
+                <span id="music-icon">🎵</span>
+                <span id="music-label" class="hidden sm:inline">Play Music</span>
+            </button>
+            <button id="mood-toggle" title="Switch Ambient Glow" class="glass-card px-3.5 py-2 rounded-full text-xs font-medium tracking-wider text-iceBlue/90 hover:text-white hover:border-skyGlow/50 transition-all flex items-center gap-2 cursor-pointer">
+                <span id="mood-icon">🌌</span>
+                <span id="mood-label" class="hidden sm:inline">Midnight Blue</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Direct MP3 Background Music (It's You - Slowed Down) -->
+    <audio id="bg-music" loop preload="auto" src="https://files.catbox.moe/p7xaq6.mp3"></audio>
+
+    <!-- ==========================================
+         1. HERO ENTRANCE SECTION
+    =========================================== -->
+    <section id="hero-section" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-5 text-center pt-20 pb-12">
+        <!-- Soft Glowing Heart Icon -->
+        <div class="mb-6 animate-float">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-sky-400/20 to-indigo-500/20 border border-skyGlow/40 flex items-center justify-center animate-glow">
+                <svg class="w-10 h-10 sm:w-12 sm:h-12 text-skyGlow drop-shadow-[0_0_15px_rgba(125,211,252,0.8)]" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+        </div>
+
+        <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-skyGlow/80 mb-4 font-light">Under the Same Night Sky</p>
+        
+        <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-iceBlue via-skyGlow to-indigo-300 mb-6 leading-tight">
+            Just For You
+        </h1>
+
+        <p class="max-w-md sm:max-w-lg text-sm sm:text-base text-sky-100/75 font-light leading-relaxed mb-8">
+            Miles apart on the map, never apart in my heart. I built this little corner of midnight blue exclusively for you because even through a screen, you are still my favorite place to be.
+        </p>
+
+        <!-- "Our Colors" Subtle Aesthetic Pill Bar -->
+        <div class="glass-card px-4 py-2 rounded-full flex items-center gap-3 mb-10 border border-skyGlow/20">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-sky-200/70">Her Blue</span>
+            <span class="w-3.5 h-3.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" title="Her favorite: Blue"></span>
+            <span class="h-3 w-px bg-white/15"></span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-sky-200/70">My Chaos</span>
+            <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-black border border-white/40" title="Black"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_6px_#ef4444]" title="Red"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-500 shadow-[0_0_6px_#a855f7]" title="Purple"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_6px_#10b981]" title="Green"></span>
+            </div>
+        </div>
+
+        <!-- Pulsing Open Button -->
+        <button id="open-site-btn" class="group relative px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-500 text-white font-medium tracking-widest text-xs sm:text-sm uppercase shadow-[0_0_30px_rgba(56,189,248,0.45)] hover:shadow-[0_0_48px_rgba(125,211,252,0.65)] transition-all duration-500 hover:scale-105 cursor-pointer animate-pulse-slow">
+            <span class="relative z-10 flex items-center gap-2.5">
+                Open Your Letter
+                <svg class="w-4 h-4 group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                </svg>
+            </span>
+        </button>
+    </section>
+
+    <!-- ==========================================
+         MAIN CONTENT (Revealed Smoothly)
+    =========================================== -->
+    <main id="main-content" class="relative z-10 hidden opacity-0 transition-opacity duration-1000 pb-24">
+
+        <!-- ==========================================
+             SAME SKY / MILES APART CONNECTION BAR
+        =========================================== -->
+        <section class="pt-16 pb-6 px-5 flex justify-center">
+            <div class="w-full max-w-2xl glass-card rounded-3xl p-6 sm:p-8 text-center">
+                <div class="flex items-center justify-between gap-4 mb-4">
+                    <div class="flex flex-col items-center">
+                        <span class="text-2xl mb-1">🌙</span>
+                        <span class="text-[11px] uppercase tracking-widest text-skyGlow/80">Me</span>
+                    </div>
+                    <div class="flex-1 relative flex items-center justify-center">
+                        <div class="w-full h-[2px] bg-gradient-to-r from-indigo-500 via-skyGlow to-blue-400 sky-pulse-line rounded-full"></div>
+                        <span class="absolute bg-obsidian px-3 py-1 rounded-full border border-skyGlow/30 text-xs text-crimsonHeart shadow-[0_0_12px_rgba(239,68,68,0.4)]">♥</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-2xl mb-1">💙</span>
+                        <span class="text-[11px] uppercase tracking-widest text-iceBlue">You</span>
+                    </div>
+                </div>
+                <p class="font-serif italic text-xl sm:text-2xl text-iceBlue/95 mb-2">
+                    "Distance means so little when someone means so much."
+                </p>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-sky-200/55">
+                    Same moon • Same stars • One heartbeat away
+                </p>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2. WAX-SEALED LOVE LETTER SECTION
+        =========================================== -->
+        <section id="letter-section" class="min-h-[75vh] flex flex-col items-center justify-center px-5 py-16">
+            <div class="text-center mb-10">
+                <p class="text-xs uppercase tracking-[0.3em] text-skyGlow/75 mb-2">Section I</p>
+                <h2 class="font-serif text-3xl sm:text-5xl text-white font-medium">A Letter Across the Miles</h2>
+            </div>
+
+            <div id="letter-wrapper" class="letter-container w-full max-w-2xl glass-card rounded-3xl p-6 sm:p-10 relative transition-all duration-700">
+                <!-- Wax Seal Prompt -->
+                <div class="seal-wrapper flex flex-col items-center justify-center py-12 sm:py-16 transition-all duration-500">
+                    <p class="font-serif italic text-xl sm:text-2xl text-iceBlue/90 mb-8 text-center">
+                        "Sent from my screen straight to your heart..."
+                    </p>
+                    <button id="wax-seal-btn" class="wax-seal w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center cursor-pointer relative group" aria-label="Break wax seal to read letter">
+                        <div class="w-[82%] h-[82%] rounded-full border border-iceBlue/40 flex items-center justify-center">
+                            <svg class="w-10 h-10 text-iceBlue group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <p class="text-xs uppercase tracking-[0.25em] text-sky-100/50 mt-6 animate-pulse">Tap the blue seal to open</p>
+                </div>
+
+                <!-- Unfolded Letter Content -->
+                <div class="letter-paper">
+                    <div class="border-t border-b border-skyGlow/25 py-8 px-2 sm:px-6 text-sky-50/90 space-y-5 font-light leading-relaxed text-base sm:text-lg">
+                        <p class="font-serif italic text-2xl sm:text-3xl text-iceBlue mb-4">My Dearest Girl,</p>
+                        
+                        <p>
+                            People sometimes think being far apart is hard, and sure, I would trade anything to teleport right next to you, yet loving you online has shown me that distance cannot stop two people from feeling like home to each other. Every late night call, every random text, and every time your name lights up my screen makes the miles disappear.
+                        </p>
+                        
+                        <p>
+                            I love everything that makes you <em>you</em>: how blue suits your calm, dreamy energy; how you get excited over the cutest little hamsters; and how much heart and passion you bring every single time you step onto the court for volleyball. Honestly, I am just proud to be your biggest fan from afar.
+                        </p>
+                        
+                        <p>
+                            Even though my favorite colors are a whole chaotic mix of black, red, purple, and green, I would gladly paint my entire world blue just because it is yours. Until the day we are finally sharing the same space instead of just the same sky, know that you are deeply cherished, every single second.
+                        </p>
+                        
+                        <div class="pt-6 text-right">
+                            <p class="text-sm uppercase tracking-widest text-skyGlow/80 mb-1">Always Yours, Across Every Mile,</p>
+                            <p class="font-serif italic text-3xl text-iceBlue">Your #1 Fan <span class="text-crimsonHeart">♥</span></p>
+                        </div>
+                    </div>
+                    <div class="text-center mt-6">
+                        <button id="close-letter-btn" class="text-xs uppercase tracking-widest text-skyGlow/70 hover:text-iceBlue transition-colors cursor-pointer">
+                            Fold Letter Back Up
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. HAMSTER PHOTO GALLERY (SLIDING FROM CORNERS)
+        =========================================== -->
+        <section id="hamster-section" class="py-16 px-5 max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="text-xs uppercase tracking-[0.3em] text-skyGlow/75 mb-2">Section II</p>
+                <h2 class="font-serif text-3xl sm:text-5xl text-white font-medium mb-3">Your Favorite Little Hamsters</h2>
+                <p class="text-xs sm:text-sm text-sky-100/65 font-light">Tiny fluffy friends sliding in straight from the corners to make you smile 🐹💙</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10 max-w-3xl mx-auto mb-14 overflow-visible">
+                <!-- Photo 1: Slides from Top Left -->
+                <div class="printed-photo corner-tl relative cursor-pointer">
+                    <div class="w-full aspect-square overflow-hidden bg-slate-200">
+                        <img src="https://i.pinimg.com/736x/0e/9e/69/0e9e698935022fa0ef7c7d88352e5174.jpg"
+                             alt="Cute Hamster Photo One"
+                             referrerpolicy="no-referrer"
+                             onerror="this.src='https://placehold.co/500x500/0c1830/bae6fd?text=Cute+Hamster'"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-serif italic text-lg text-slate-700 text-center mt-3">Pure fluffy sweetness</p>
+                </div>
+
+                <!-- Photo 2: Slides from Top Right -->
+                <div class="printed-photo corner-tr relative cursor-pointer" style="transition-delay: 120ms;">
+                    <div class="w-full aspect-square overflow-hidden bg-slate-200">
+                        <img src="https://i.pinimg.com/736x/ab/e0/7c/abe07cadb7d6d5d80df367642fc64e06.jpg"
+                             alt="Cute Hamster Photo Two"
+                             referrerpolicy="no-referrer"
+                             onerror="this.src='https://placehold.co/500x500/0c1830/bae6fd?text=Adorable+Hamster'"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-serif italic text-lg text-slate-700 text-center mt-3">Little pocket joy</p>
+                </div>
+
+                <!-- Photo 3: Slides from Bottom Left -->
+                <div class="printed-photo corner-bl relative cursor-pointer" style="transition-delay: 220ms;">
+                    <div class="w-full aspect-square overflow-hidden bg-slate-200">
+                        <img src="https://i.pinimg.com/736x/a1/89/5d/a1895d74ef703d6916d6d73152724814.jpg"
+                             alt="Cute Hamster Photo Three"
+                             referrerpolicy="no-referrer"
+                             onerror="this.src='https://placehold.co/500x500/0c1830/bae6fd?text=Sweet+Hamster'"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-serif italic text-lg text-slate-700 text-center mt-3">Instant mood booster</p>
+                </div>
+
+                <!-- Photo 4: Slides from Bottom Right -->
+                <div class="printed-photo corner-br relative cursor-pointer" style="transition-delay: 320ms;">
+                    <div class="w-full aspect-square overflow-hidden bg-slate-200">
+                        <img src="https://i.pinimg.com/736x/f0/ea/fd/f0eafd186f0a4b6bff9b3eaf8d7d067a.jpg"
+                             alt="Cute Hamster Photo Four"
+                             referrerpolicy="no-referrer"
+                             onerror="this.src='https://placehold.co/500x500/0c1830/bae6fd?text=Tiny+Hamster'"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-serif italic text-lg text-slate-700 text-center mt-3">Tiny heart stealer</p>
+                </div>
+            </div>
+
+            <!-- Interactive Cheer Up & Volleyball Row -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <!-- Interactive "Boop the Hamster" Card -->
+                <div class="glass-card rounded-3xl p-7 text-center flex flex-col items-center justify-between border border-skyGlow/25 hover:border-skyGlow/50 transition-all">
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-skyGlow/80 mb-3">Emergency Cheer Up</p>
+                    <button id="hamster-btn" class="group cursor-pointer focus:outline-none mb-3 transition-transform active:scale-90 hover:scale-105" title="Boop the Hamster!">
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-sky-400/20 to-indigo-500/20 border border-skyGlow/40 flex items-center justify-center text-5xl shadow-[0_0_20px_rgba(125,211,252,0.28)]">
+                            🐹
+                        </div>
+                    </button>
+                    <h3 class="font-serif text-2xl text-iceBlue mb-1">Boop the Hamster</h3>
+                    <p id="hamster-msg" class="text-xs text-sky-100/70 mb-3">Tap him for a virtual hug whenever you miss me!</p>
+                    <span id="hamster-count" class="px-3.5 py-1 rounded-full bg-skyGlow/10 border border-skyGlow/30 text-[11px] text-skyGlow tracking-wider">Boops sent: 0</span>
+                </div>
+
+                <!-- Volleyball Shoutout Card -->
+                <div class="glass-card rounded-3xl p-7 text-center flex flex-col items-center justify-between border border-skyGlow/25 hover:border-purple-400/50 transition-all">
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-purple-300/80 mb-3">MVP Shoutout</p>
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-skyGlow/30 flex items-center justify-center text-5xl mb-3 animate-float">
+                        🏐
+                    </div>
+                    <h3 class="font-serif text-2xl text-iceBlue mb-1">My Favorite Player</h3>
+                    <p class="text-xs text-sky-100/75 leading-relaxed mb-3">
+                        No matter how many miles are between us, I am always cheering the loudest for you every time you play volleyball. Go ace it, superstar!
+                    </p>
+                    <span class="px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[11px] text-emerald-300 tracking-wider">
+                        Status: #1 Cheerleader Online
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. FAVORITE SNACK (TWIX) & FAVORITE PLUSHIE
+        =========================================== -->
+        <section id="favorites-section" class="py-16 px-5 max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="text-xs uppercase tracking-[0.3em] text-skyGlow/75 mb-2">Section III</p>
+                <h2 class="font-serif text-3xl sm:text-5xl text-white font-medium mb-3">A Few Things You Adore</h2>
+                <p class="text-xs sm:text-sm text-sky-100/60 font-light">Sweet treats and cozy comfort, just because you deserve both every day 💙</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Favorite Snack: TWIX -->
+                <div class="fav-reveal glass-card rounded-3xl overflow-hidden border border-skyGlow/25 hover:border-skyGlow/55 transition-all duration-500 hover:shadow-[0_0_38px_rgba(56,189,248,0.28)] group">
+                    <div class="p-4 pb-0">
+                        <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-white/10">
+                            <img src="https://i.pinimg.com/736x/2a/ce/36/2ace3632f932b78c40810c31b2182aef.jpg"
+                                 alt="TWIX Favorite Snack"
+                                 referrerpolicy="no-referrer"
+                                 onerror="this.src='https://placehold.co/600x450/0c1830/bae6fd?text=TWIX'"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <span class="inline-block px-3 py-1 rounded-full bg-skyGlow/10 border border-skyGlow/30 text-[10px] uppercase tracking-[0.22em] text-skyGlow mb-3">Favorite Snack</span>
+                        <h3 class="font-serif text-3xl text-iceBlue mb-2">TWIX</h3>
+                        <p class="text-sm text-sky-100/75 font-light leading-relaxed">
+                            Two bars that belong together, crunchy and sweet just like us. If I could teleport right now, I would show up with a whole stash just for you.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Favorite Plushie -->
+                <div class="fav-reveal glass-card rounded-3xl overflow-hidden border border-skyGlow/25 hover:border-purple-400/55 transition-all duration-500 hover:shadow-[0_0_38px_rgba(168,85,247,0.28)] group" style="transition-delay: 140ms;">
+                    <div class="p-4 pb-0">
+                        <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-white/10">
+                            <img src="https://i.pinimg.com/736x/19/cd/22/19cd2263a61f7b636448e19dd82ceb79.jpg"
+                                 alt="Favorite Plushie"
+                                 referrerpolicy="no-referrer"
+                                 onerror="this.src='https://placehold.co/600x450/0c1830/bae6fd?text=Favorite+Plushie'"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <span class="inline-block px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/35 text-[10px] uppercase tracking-[0.22em] text-purple-200 mb-3">Favorite Plushie</span>
+                        <h3 class="font-serif text-3xl text-iceBlue mb-2">Your Cozy Buddy</h3>
+                        <p class="text-sm text-sky-100/75 font-light leading-relaxed">
+                            Until I can finally be right there holding you close, let this soft little friend keep you warm and deliver every hug I am saving for you.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             5. WORDS ACROSS THE MILES (QUOTES GALLERY)
+        =========================================== -->
+        <section id="quotes-section" class="py-20 px-5 max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <p class="text-xs uppercase tracking-[0.3em] text-skyGlow/75 mb-2">Section IV</p>
+                <h2 class="font-serif text-3xl sm:text-5xl text-white font-medium mb-3">Words Across the Miles</h2>
+                <p class="text-xs sm:text-sm text-sky-100/60 font-light">Little reminders to read whenever the distance feels a bit too loud 💙</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6 border-l-2 border-l-sky-400 hover:-translate-y-1 transition-transform">
+                    <p class="font-serif italic text-xl text-iceBlue leading-relaxed mb-3">
+                        "No matter where you are, we are still looking up at the exact same sky, and that makes you feel right here with me."
+                    </p>
+                    <p class="text-[10px] uppercase tracking-widest text-skyGlow/70">Under One Sky</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-2 border-l-indigo-400 hover:-translate-y-1 transition-transform">
+                    <p class="font-serif italic text-xl text-iceBlue leading-relaxed mb-3">
+                        "I would rather wait a thousand miles for you than spend a single second with anyone else."
+                    </p>
+                    <p class="text-[10px] uppercase tracking-widest text-indigo-300/80">Worth Every Mile</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-2 border-l-red-400 hover:-translate-y-1 transition-transform">
+                    <p class="font-serif italic text-xl text-iceBlue leading-relaxed mb-3">
+                        "Distance is never a wall between us; it is just proof that what we have is strong enough to reach across the map."
+                    </p>
+                    <p class="text-[10px] uppercase tracking-widest text-red-300/80">Stronger Together</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-2 border-l-purple-400 hover:-translate-y-1 transition-transform">
+                    <p class="font-serif italic text-xl text-iceBlue leading-relaxed mb-3">
+                        "One notification from you can fix a whole bad day faster than anything else in the world."
+                    </p>
+                    <p class="text-[10px] uppercase tracking-widest text-purple-300/80">Favorite Ping</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-2 border-l-emerald-400 hover:-translate-y-1 transition-transform">
+                    <p class="font-serif italic text-xl text-iceBlue leading-relaxed mb-3">
+                        "Just like a perfect volleyball set, you always know how to lift my spirits right when I need it most."
+                    </p>
+                    <p class="text-[10px] uppercase tracking-widest text-emerald-300/80">For My MVP 🏐</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-2 border-l-sky-300 hover:-translate-y-1 transition-transform">
+                    <p class="font-serif italic text-xl text-iceBlue leading-relaxed mb-3">
+                        "Every late night conversation with you feels like the best part of my day, even when I am fighting sleep."
+                    </p>
+                    <p class="text-[10px] uppercase tracking-widest text-sky-300/80">Late Nights</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-2 border-l-blue-400 hover:-translate-y-1 transition-transform">
+                    <p class="font-serif italic text-xl text-iceBlue leading-relaxed mb-3">
+                        "If I could send you a hug through the screen right now, I would never let go."
+                    </p>
+                    <p class="text-[10px] uppercase tracking-widest text-blue-300/80">Virtual Hugs</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-2 border-l-purple-300 hover:-translate-y-1 transition-transform">
+                    <p class="font-serif italic text-xl text-iceBlue leading-relaxed mb-3">
+                        "You are my calm blue sky on my darkest black, red, purple, and green days."
+                    </p>
+                    <p class="text-[10px] uppercase tracking-widest text-purple-200/80">Our Palette</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-2 border-l-sky-400 hover:-translate-y-1 transition-transform">
+                    <p class="font-serif italic text-xl text-iceBlue leading-relaxed mb-3">
+                        "Being yours online today just means I am counting down the days until I get to be yours in person."
+                    </p>
+                    <p class="text-[10px] uppercase tracking-widest text-skyGlow/80">Someday Soon</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6. LITTLE THINGS I LOVE ABOUT YOU
+        =========================================== -->
+        <section id="reasons-section" class="py-16 px-5 flex flex-col items-center">
+            <div class="text-center mb-10">
+                <p class="text-xs uppercase tracking-[0.3em] text-skyGlow/75 mb-2">Section V</p>
+                <h2 class="font-serif text-3xl sm:text-5xl text-white font-medium">Little Things I Love About You</h2>
+            </div>
+
+            <div class="w-full max-w-xl glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+                <div class="absolute top-4 right-5 text-skyGlow/35 text-lg">✦</div>
+                <div class="absolute bottom-4 left-5 text-indigo-300/35 text-lg">✦</div>
+
+                <p class="text-xs uppercase tracking-[0.25em] text-skyGlow/85 mb-6" id="reason-counter">Reason #1 of 12</p>
+
+                <div class="min-h-[120px] flex items-center justify-center mb-8">
+                    <p id="reason-display" class="reason-text font-serif italic text-2xl sm:text-3xl text-iceBlue leading-snug">
+                        "The way your messages instantly turn a quiet day into my favorite memory."
+                    </p>
+                </div>
+
+                <button id="next-reason-btn" class="px-7 py-3.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-skyGlow/45 text-iceBlue text-xs sm:text-sm uppercase tracking-widest transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-2 mx-auto">
+                    <span>Show Me Another</span>
+                    <span class="text-skyGlow">💙</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6. PLAYFUL QUESTION SECTION
+        =========================================== -->
+        <section id="question-section" class="py-20 px-5 flex flex-col items-center justify-center min-h-[55vh]">
+            <div class="w-full max-w-xl glass-card rounded-3xl p-8 sm:p-14 text-center relative">
+                <p class="text-xs uppercase tracking-[0.3em] text-skyGlow/75 mb-3">One Last Thing</p>
+                <h2 id="question-title" class="font-serif text-3xl sm:text-5xl text-white font-medium mb-4 leading-tight">
+                    Will you stay by my side across every mile?
+                </h2>
+                <p id="question-sub" class="text-sm text-sky-100/60 mb-10 font-light">
+                    (Choose wisely, my favorite volleyball player 😉)
+                </p>
+
+                <div id="answer-buttons" class="flex flex-wrap items-center justify-center gap-4 min-h-[64px] relative">
+                    <button id="yes-btn" class="px-9 py-3.5 rounded-full bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-500 text-white font-medium tracking-widest text-sm uppercase shadow-[0_0_25px_rgba(56,189,248,0.45)] hover:scale-110 transition-transform cursor-pointer">
+                        Yes, Always! 💙
+                    </button>
+                    <button id="no-btn" class="px-8 py-3.5 rounded-full bg-white/5 border border-white/15 text-sky-100/70 text-sm tracking-widest uppercase transition-all duration-150 cursor-pointer">
+                        No
+                    </button>
+                </div>
+
+                <!-- Celebration Message -->
+                <div id="celebration-msg" class="hidden mt-6">
+                    <p class="font-serif italic text-3xl text-iceBlue mb-2">I knew it! I love you endlessly! 💙✨</p>
+                    <p class="text-xs uppercase tracking-widest text-skyGlow/85">Counting down every second until we're under the same roof</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sweet Footer -->
+        <footer class="text-center pt-10 pb-6 px-4 text-xs tracking-[0.2em] uppercase text-sky-100/45">
+            Made exclusively for you • Her Blue & My Black, Red, Purple, Green
+        </footer>
+    </main>
+
+    <!-- ==========================================
+         JAVASCRIPT INTERACTIVITY
+    =========================================== -->
+    <script>
+        // ------------------------------------------
+        // 1. AMBIENT STARLIGHT CANVAS & CONFETTI
+        // ------------------------------------------
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let confetti = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class StarParticle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = -(Math.random() * 0.35 + 0.1);
+                this.speedX = (Math.random() - 0.5) * 0.2;
+                this.alpha = Math.random() * 0.65 + 0.15;
+                this.color = Math.random() > 0.35 ? '125, 211, 252' : '186, 230, 253';
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y < -10) {
+                    this.y = canvas.height + 10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+                ctx.fill();
+            }
+        }
+
+        class ConfettiHeart {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = -20;
+                this.size = Math.random() * 14 + 12;
+                this.speedY = Math.random() * 2.5 + 1.8;
+                this.speedX = (Math.random() - 0.5) * 2;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotSpeed = (Math.random() - 0.5) * 0.08;
+                const symbols = ['💙', '✨', '💎', '♥', '💜'];
+                this.symbol = symbols[Math.floor(Math.random() * symbols.length)];
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotSpeed;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.font = `${this.size}px serif`;
+                ctx.fillText(this.symbol, -this.size / 2, this.size / 2);
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 65; i++) {
+            stars.push(new StarParticle());
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(star => {
+                star.update();
+                star.draw();
+            });
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                confetti[i].update();
+                confetti[i].draw();
+                if (confetti[i].y > canvas.height + 40) {
+                    confetti.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+        window.addEventListener('load', animateCanvas);
+
+        // ------------------------------------------
+        // 2. MOOD TOGGLE (MIDNIGHT BLUE vs OUR AURORA)
+        // ------------------------------------------
+        const moodToggle = document.getElementById('mood-toggle');
+        const moodIcon = document.getElementById('mood-icon');
+        const moodLabel = document.getElementById('mood-label');
+
+        moodToggle.addEventListener('click', () => {
+            const isAurora = document.body.classList.toggle('mood-aurora');
+            moodIcon.textContent = isAurora ? '🌈' : '🌌';
+            moodLabel.textContent = isAurora ? 'Our Aurora' : 'Midnight Blue';
+        });
+
+        // ------------------------------------------
+        // 2B. BACKGROUND AUDIO ("It's You" - Slowed Down MP3)
+        // ------------------------------------------
+        const musicBtn = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        const musicLabel = document.getElementById('music-label');
+        const bgAudio = document.getElementById('bg-music');
+        let isMusicPlaying = false;
+
+        function startMusic() {
+            bgAudio.volume = 0.5;
+            bgAudio.play().then(() => {
+                isMusicPlaying = true;
+                musicIcon.textContent = '⏸️';
+                musicLabel.textContent = 'Pause Music';
+            }).catch(() => {
+                // Browser blocked autoplay; will start on first tap/click
+            });
+        }
+
+        function stopMusic() {
+            bgAudio.pause();
+            isMusicPlaying = false;
+            musicIcon.textContent = '🎵';
+            musicLabel.textContent = 'Play Music';
+        }
+
+        musicBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isMusicPlaying) stopMusic();
+            else startMusic();
+        });
+
+        // Try autoplaying immediately on page load, and unlock on first tap/click if blocked
+        window.addEventListener('DOMContentLoaded', () => {
+            startMusic();
+        });
+
+        function unlockAudioOnFirstInteraction() {
+            if (!isMusicPlaying) {
+                startMusic();
+            }
+            document.removeEventListener('click', unlockAudioOnFirstInteraction);
+            document.removeEventListener('touchstart', unlockAudioOnFirstInteraction);
+        }
+        document.addEventListener('click', unlockAudioOnFirstInteraction, { once: true });
+        document.addEventListener('touchstart', unlockAudioOnFirstInteraction, { once: true });
+
+        // ------------------------------------------
+        // 3. HERO ENTRANCE -> REVEAL PAGE
+        // ------------------------------------------
+        const openSiteBtn = document.getElementById('open-site-btn');
+        const mainContent = document.getElementById('main-content');
+        openSiteBtn.addEventListener('click', () => {
+            startMusic();
+            mainContent.classList.remove('hidden');
+            setTimeout(() => {
+                mainContent.classList.remove('opacity-0');
+                document.getElementById('letter-section').scrollIntoView({ behavior: 'smooth' });
+            }, 50);
+        });
+
+        // ------------------------------------------
+        // 4. WAX-SEALED LOVE LETTER INTERACTION
+        // ------------------------------------------
+        const letterWrapper = document.getElementById('letter-wrapper');
+        const waxSealBtn = document.getElementById('wax-seal-btn');
+        const closeLetterBtn = document.getElementById('close-letter-btn');
+
+        waxSealBtn.addEventListener('click', (e) => {
+            letterWrapper.classList.add('letter-opened');
+            spawnHeartBurst(e.clientX, e.clientY, 12, ['💙', '✨', '💎']);
+        });
+
+        closeLetterBtn.addEventListener('click', () => {
+            letterWrapper.classList.remove('letter-opened');
+        });
+
+        // ------------------------------------------
+        // 5. BOOP THE HAMSTER INTERACTION
+        // ------------------------------------------
+        let boops = 0;
+        const hamsterBtn = document.getElementById('hamster-btn');
+        const hamsterCount = document.getElementById('hamster-count');
+        const hamsterMsg = document.getElementById('hamster-msg');
+        const hamsterMessages = [
+            "Squeak! Sending you a giant hug! 💙",
+            "Boop received! He says you are adorable!",
+            "Tiny hamster reminds you: drink water & smile!",
+            "Another boop means 100 more miles erased!",
+            "Certified cute, just like you! 🐹✨"
+        ];
+
+        hamsterBtn.addEventListener('click', () => {
+            boops++;
+            hamsterCount.textContent = `Boops sent: ${boops}`;
+            hamsterMsg.textContent = hamsterMessages[boops % hamsterMessages.length];
+            const rect = hamsterBtn.getBoundingClientRect();
+            spawnHeartBurst(rect.left + rect.width / 2, rect.top + 20, 6, ['🐹', '💙', '✨']);
+        });
+
+        // ------------------------------------------
+        // 5B. SCROLL IN OBSERVER (HAMSTER CORNERS + FAVORITES)
+        // ------------------------------------------
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.printed-photo, .fav-reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // ------------------------------------------
+        // 6. LITTLE THINGS I LOVE ABOUT YOU GENERATOR
+        // ------------------------------------------
+        const reasons = [
+            "The way your messages instantly turn a quiet day into my favorite memory.",
+            "How gorgeous and calm your blue aesthetic is, reminding me of you every time I see it.",
+            "How adorable you get whenever you talk about hamsters. Seriously the cutest thing ever.",
+            "Your energy and dedication when you play volleyball, my favorite player on any court! 🏐",
+            "How effortless it feels to talk to you for hours, even when we are miles apart.",
+            "The fact that you put up with my chaotic black, red, purple, and green color choices.",
+            "That little smile I picture on your face whenever I send you something cheesy.",
+            "How safe, heard, and genuinely happy you make me feel through a screen.",
+            "Your kindness, your humor, and how uniquely you make the world brighter.",
+            "Knowing we are looking up at the exact same moon and stars every single night.",
+            "How every good morning and good night text from you feels like a warm hug.",
+            "Simply because you are you, and I am so lucky our paths crossed online."
+        ];
+
+        let currentReasonIndex = 0;
+        const reasonDisplay = document.getElementById('reason-display');
+        const reasonCounter = document.getElementById('reason-counter');
+        const nextReasonBtn = document.getElementById('next-reason-btn');
+
+        nextReasonBtn.addEventListener('click', () => {
+            const rect = nextReasonBtn.getBoundingClientRect();
+            spawnHeartBurst(rect.left + rect.width / 2, rect.top, 8, ['💙', '✨', '🏐', '🐹']);
+
+            reasonDisplay.classList.add('reason-hidden');
+            setTimeout(() => {
+                currentReasonIndex = (currentReasonIndex + 1) % reasons.length;
+                reasonDisplay.textContent = `"${reasons[currentReasonIndex]}"`;
+                reasonCounter.textContent = `Reason #${currentReasonIndex + 1} of ${reasons.length}`;
+                reasonDisplay.classList.remove('reason-hidden');
+            }, 320);
+        });
+
+        function spawnHeartBurst(x, y, count = 8, symbols = ['💙', '✨', '💎']) {
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'heart-burst-particle text-lg';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+                const tx = (Math.random() - 0.5) * 140;
+                const ty = -(Math.random() * 100 + 40);
+                el.style.setProperty('--tx', `${tx}px`);
+                el.style.setProperty('--ty', `${ty}px`);
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1000);
+            }
+        }
+
+        // ------------------------------------------
+        // 7. PLAYFUL "YES" & DODGING "NO" QUESTION
+        // ------------------------------------------
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const celebrationMsg = document.getElementById('celebration-msg');
+        const answerButtons = document.getElementById('answer-buttons');
+
+        function dodgeNoButton() {
+            const offsetX = (Math.random() - 0.5) * 220;
+            const offsetY = (Math.random() - 0.5) * 140;
+            noBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        }
+
+        noBtn.addEventListener('mouseenter', dodgeNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            dodgeNoButton();
+        });
+        noBtn.addEventListener('click', dodgeNoButton);
+
+        yesBtn.addEventListener('click', () => {
+            for (let i = 0; i < 70; i++) {
+                setTimeout(() => {
+                    confetti.push(new ConfettiHeart());
+                }, i * 25);
+            }
+            answerButtons.classList.add('hidden');
+            celebrationMsg.classList.remove('hidden');
+            document.getElementById('question-sub').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
